@@ -1,4 +1,4 @@
-# Overview
+# API Overview
 Entase offers web API via HTTPS protocol which is following the REST pattern with resource oriented URLs. It accepts ``form-encoded`` requests and returns ``JSON`` responses. 
 <br><br>
 
