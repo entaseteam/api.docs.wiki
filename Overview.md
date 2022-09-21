@@ -24,7 +24,31 @@ $ curl https://api.entase.bg/v2/productions -u your_api_key:
 _Note: Currently API keys are retrieved by requesting the support._
 <br><br>
 
-## Error codes
+## Responses
+### Response OK
+Response of type ``OK`` is always alongside HTTP response code ``200`` and ``resource`` property.
+```json
+{
+   "status": "ok",
+   "resource": {
+      "::": "Production",
+      "id": "63217c55cb925f6f3d0c11e7"
+      ...
+   }
+}
+```
+
+### Response ERR
+Response of type ``ERR`` is coming with HTTP response code **different than ``200``** alongside ``code`` and ``msg`` property.
+```json
+{
+   "status": "err",
+   "code": "not_found",
+   "msg": "Unknown resource"
+}
+```
+
+### Error codes
 As resource oriented, the API is returning standard HTTP errors codes.
 * ``200`` - OK.
 * ``400`` - General error.
@@ -34,4 +58,31 @@ As resource oriented, the API is returning standard HTTP errors codes.
 * ``5xx`` - Internal server error. Very unusual.
 <br><br>
 
-## ObjectCollection and ObjectCursor
+## ObjectCollection
+ObjectCollection is type of resource which is usually returned when querying API endpoints returning lists. It contains ``data`` and ``cursor`` properties.
+
+Example response of querying ``/v2/productions``:
+```json
+{
+   "status": "ok",
+   "resource": {
+      "::": "ObjectCollection",
+      "data": [
+         {
+            "::": "Production",
+            "id": "63217c55cb925f6f3d0c11e7"
+            ...
+         }
+         ...
+      ],
+      "cursor": {
+         "hasMore": true,
+         "nextURL": "https://api.entase.bg/v2/productions?after=63217c55cb925f6f3d0c11e7"
+      }
+   }
+}
+```
+
+**Properties**
+* `data` - JSON array containing all resources inside the result set
+* `cursor` - Paging object which indicates if there are more resources available for the current filter and the next query URL.
