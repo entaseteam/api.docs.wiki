@@ -12,8 +12,9 @@ The Production object contains all information about the nature of the events.
 * ``length`` (int) - Length in minutes.
 * ``minAgeRestriction`` (int) - Age restriction.
 * ``dateCreated`` (timestamp)
+<br><br><br>
 
-## Endpoints
+## Production Endpoints
 ### ``GET`` /v2/productions
 
 **INPUT / SORT**
@@ -33,6 +34,7 @@ $ curl -G https://api.entase.bg/v2/productions \
        -d limit=10
        -d "sort[id]"=asc
 ```
+<br><br><br>
 
 ### ``GET`` /v2/productions/{id}
 
@@ -41,6 +43,6 @@ $ curl -G https://api.entase.bg/v2/productions \
 $ curl -G https://api.entase.bg/v2/productions/{id} \
        -u your_api_key:
 ```
-
+<br><br><br>
 
 
