@@ -31,7 +31,7 @@ The Production object contains all information about the nature of the events.
 ```console
 $ curl -G https://api.entase.bg/v2/productions \
        -u your_api_key: \
-       -d limit=10
+       -d limit=10 \
        -d "sort[id]"=asc
 ```
 <br><br><br>
@@ -74,4 +74,42 @@ The Event object contains all information about the specific date and terms. Whe
 * ``location.placeName`` - Name of the place
 * ``location.lat`` - GPS Latitude
 * ``location.lng`` - GPS Longitude
+<br><br><br>
+
+## Event Endpoints
+### ``GET`` /v2/events
+
+**INPUT / SORT**
+* ``sort`` - Sort by field. 
+> > Fields: ``id``.<br>
+> > Directions: ``asc`` | ``desc``. Default: `desc`.<br>
+> > Example: sort[id] = `asc`.
+
+**INPUT / PAGING**
+* ``after`` - Server after object ID.
+* ``limit`` - Limit the response. Min: ``1``. Max: ``100``. Default: ``30``.
+
+**INPUT / OTHERS**
+* ``filter`` - Filter by property value.
+> > Fields:  ``productionID``, ``status``, ``isLocked``, ``reportState``.<br>
+> > Example: filter[status][0] = 1 & filter[status][1] = 2 & filter[productionID] = 63217c55cb925f6f3d0c11e7.
+
+**CURL EXAMPLE**
+```console
+$ curl -G https://api.entase.bg/v2/events \
+       -u your_api_key: \
+       -d limit=10 \
+       -d "sort[id]"=asc \
+       -d "filter[status][0]"=1 \
+       -d "filter[status][1]"=2
+```
+<br><br><br>
+
+### ``GET`` /v2/events/{id}
+
+**CURL EXAMPLE**
+```console
+$ curl -G https://api.entase.bg/v2/events/{id} \
+       -u your_api_key:
+```
 <br><br><br>
