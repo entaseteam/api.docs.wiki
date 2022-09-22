@@ -113,3 +113,20 @@ $ curl -G https://api.entase.bg/v2/events/{id} \
        -u your_api_key:
 ```
 <br><br><br>
+
+# Photos
+Photos are retrieved individually for every object.
+
+## Photos Endpoints
+### ``GET`` /v2/photos/object/{objref}
+
+**INPUT / OTHERS**
+* ``serve`` (array) - Sizes needed. The API will return photos in the closest available size.
+
+**CURL EXAMPLE**
+```console
+$ curl -G https://api.entase.bg/v2/photos/object/{objref} \
+       -u your_api_key: \
+       -d "serve[0]"=300x300
+```
+<br><br><br>
