@@ -17,7 +17,7 @@ Authorization: Basic eW91cl9hcGlfa2V5Og==
 
 **Curl example:**
 ```console
-$ curl https://api.entase.bg/v2/productions -u your_api_key:
+$ curl -G https://api.entase.bg/v2/productions -u your_api_key:
 # With column on the end
 ```
 
