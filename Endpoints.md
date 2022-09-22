@@ -45,4 +45,22 @@ $ curl -G https://api.entase.bg/v2/productions/{id} \
 ```
 <br><br><br>
 
+# Events
+## Event Object
+The Event object contains all information about the specific date and terms. When and where the production will take place.
 
+**PROPERTIES**
+* ``id`` (string) - ID of the event
+* ``productionID`` (string) - ID of the production
+* ``dateCreated`` (timestamp) - When the event was created
+* ``dateStart`` (timestamp) - Event start date/time
+* ``dateInSell`` (timestamp) - When the Event will transit into ``OpenSell`` status.
+* ``isLocked`` (bool) - Indicates whether first order took place.
+* ``ownerRef`` (object ref) - Owner of the event
+* ``pricelist`` (array, key-value pairs) - Price list by seat groups.
+* ``pricePolicyID`` (string) - ID of the price policy applied
+* ``reportState`` (string) - Report state. ``0`` pending, ``1`` reported, ``2`` invoiced, ``3`` no invoice.
+* ``status`` (string) - Event status. ``0`` pending, ``1`` open sell, ``2`` closed sell, ``3`` finished, ``4`` canceled, ``5`` rescheduling
+* ``stats`` - (EventStats object)
+* ``location`` - (Location object)
+<br><br><br>
