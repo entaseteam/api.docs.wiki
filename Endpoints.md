@@ -3,15 +3,15 @@
 The Production object contains all information about the nature of the events.
 
 **PROPERTIES**
-* ``id`` (string)
-* ``title`` (string)
-* ``story`` (markup string)
+* ``id`` (string) - ID of the production 
+* ``title`` (string) - Production title
+* ``story`` (markup string) - Production story
 * ``tags`` (array) - Tags extracted from the story.
 * ``tags.name`` (string) - Tag name.
 * ``tags.type`` (int) - TagType enumeration. ``0`` for Hashtag, ``1`` for Persontag.
 * ``length`` (int) - Length in minutes.
-* ``minAgeRestriction`` (int) - Age restriction.
-* ``dateCreated`` (timestamp)
+* ``minAgeRestriction`` (int) - Age restriction. ``0`` for no restriction.
+* ``dateCreated`` (timestamp) - When production was created
 <br><br><br>
 
 ## Production Endpoints
@@ -56,11 +56,22 @@ The Event object contains all information about the specific date and terms. Whe
 * ``dateStart`` (timestamp) - Event start date/time
 * ``dateInSell`` (timestamp) - When the Event will transit into ``OpenSell`` status.
 * ``isLocked`` (bool) - Indicates whether first order took place.
-* ``ownerRef`` (object ref) - Owner of the event
+* ``ownerRef`` (object ref string) - Owner of the event
 * ``pricelist`` (array, key-value pairs) - Price list by seat groups.
 * ``pricePolicyID`` (string) - ID of the price policy applied
 * ``reportState`` (string) - Report state. ``0`` pending, ``1`` reported, ``2`` invoiced, ``3`` no invoice.
 * ``status`` (string) - Event status. ``0`` pending, ``1`` open sell, ``2`` closed sell, ``3`` finished, ``4`` canceled, ``5`` rescheduling
-* ``stats`` - (EventStats object)
-* ``location`` - (Location object)
+* ``stats`` - Current statistics
+* ``stats.capacity`` - Capacity for the event
+* ``stats.reserved`` - Seats reserved
+* ``stats.selled`` - Seats selled
+* ``stats.totalAmount`` - Total amount of the seats selled
+* ``location`` - Event location
+* ``location.countryCode`` - Country code
+* ``location.countryName`` - Country name
+* ``location.cityName`` - City name
+* ``location.postCode`` - Post code
+* ``location.placeName`` - Name of the place
+* ``location.lat`` - GPS Latitude
+* ``location.lng`` - GPS Longitude
 <br><br><br>
