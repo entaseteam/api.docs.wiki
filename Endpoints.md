@@ -58,12 +58,18 @@ The Production object contains all information about the nature of the events.
 * ``after`` - Server after object ID.
 * ``limit`` - Limit the response. Min: ``1``. Max: ``100``. Default: ``30``.
 
+**INPUT / OTHERS**
+* ``extend`` - Result set extension. Provide additional info within same result set.
+> > Fields:  ``ownerName``.<br>
+> > Example: extend[0] = ownerName.
+
 **CURL EXAMPLE**
 ```console
 $ curl -G https://api.entase.bg/v2/productions \
        -u your_api_key: \
        -d limit=10 \
-       -d "sort[id]"=asc
+       -d "sort[id]"=asc \
+       -d "extend[0]"=ownerName
 ```
 <br><br><br>
 
@@ -138,6 +144,10 @@ The Event object contains all information about the specific date and terms. Whe
 > > Fields:  ``productionID``, ``status``, ``isLocked``, ``reportState``.<br>
 > > Example: filter[status][0] = 1 & filter[status][1] = 2 & filter[productionID] = 63217c55cb925f6f3d0c11e7.
 
+* ``extend`` - Result set extension. Provide additional info within same result set.
+> > Fields:  ``productionTitle``, ``productionStory``.<br>
+> > Example: extend[0] = productionTitle & extend[1] = productionStory.
+
 **CURL EXAMPLE**
 ```console
 $ curl -G https://api.entase.bg/v2/events \
@@ -145,7 +155,8 @@ $ curl -G https://api.entase.bg/v2/events \
        -d limit=10 \
        -d "sort[id]"=asc \
        -d "filter[status][0]"=1 \
-       -d "filter[status][1]"=2
+       -d "filter[status][1]"=2 \
+       -d "extend[0]"=productionTitle \
 ```
 <br><br><br>
 
