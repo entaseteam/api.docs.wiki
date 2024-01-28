@@ -17,7 +17,7 @@ Authorization: Basic eW91cl9hcGlfa2V5Og==
 
 **Curl example:**
 ```console
-$ curl -G https://api.entase.bg/v2/productions -u your_api_key:
+$ curl -G https://api.entase.com/v2/productions -u your_api_key:
 # With column on the end
 ```
 
@@ -77,7 +77,7 @@ Example response of querying ``/v2/productions``:
       ],
       "cursor": {
          "hasMore": true,
-         "nextURL": "https://api.entase.bg/v2/productions?after=63217c55cb925f6f3d0c11e7"
+         "nextURL": "https://api.entase.com/v2/productions?after=63217c55cb925f6f3d0c11e7"
       }
    }
 }
