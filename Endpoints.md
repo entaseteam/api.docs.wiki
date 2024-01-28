@@ -13,7 +13,7 @@ Current partner that holds the API key.
 
 **CURL EXAMPLE**
 ```console
-$ curl -G https://api.entase.bg/v2/partners/me \
+$ curl -G https://api.entase.com/v2/partners/me \
        -u your_api_key:
 ```
 <br><br><br>
@@ -22,7 +22,7 @@ $ curl -G https://api.entase.bg/v2/partners/me \
 
 **CURL EXAMPLE**
 ```console
-$ curl -G https://api.entase.bg/v2/partners/{id} \
+$ curl -G https://api.entase.com/v2/partners/{id} \
        -u your_api_key:
 ```
 <br><br><br>
@@ -65,7 +65,7 @@ The Production object contains all information about the nature of the events.
 
 **CURL EXAMPLE**
 ```console
-$ curl -G https://api.entase.bg/v2/productions \
+$ curl -G https://api.entase.com/v2/productions \
        -u your_api_key: \
        -d limit=10 \
        -d "sort[id]"=asc \
@@ -77,7 +77,7 @@ $ curl -G https://api.entase.bg/v2/productions \
 
 **CURL EXAMPLE**
 ```console
-$ curl -G https://api.entase.bg/v2/productions/{id} \
+$ curl -G https://api.entase.com/v2/productions/{id} \
        -u your_api_key:
 ```
 <br><br><br>
@@ -150,7 +150,7 @@ The Event object contains all information about the specific date and terms. Whe
 
 **CURL EXAMPLE**
 ```console
-$ curl -G https://api.entase.bg/v2/events \
+$ curl -G https://api.entase.com/v2/events \
        -u your_api_key: \
        -d limit=10 \
        -d "sort[id]"=asc \
@@ -164,7 +164,7 @@ $ curl -G https://api.entase.bg/v2/events \
 
 **CURL EXAMPLE**
 ```console
-$ curl -G https://api.entase.bg/v2/events/{id} \
+$ curl -G https://api.entase.com/v2/events/{id} \
        -u your_api_key:
 ```
 <br><br><br>
@@ -180,7 +180,7 @@ Photos are retrieved individually for every object.
 
 **CURL EXAMPLE**
 ```console
-$ curl -G https://api.entase.bg/v2/photos/object/{objref} \
+$ curl -G https://api.entase.com/v2/photos/object/{objref} \
        -u your_api_key: \
        -d "serve[0]"=300x300
 ```
