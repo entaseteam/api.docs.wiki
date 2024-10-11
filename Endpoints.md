@@ -97,12 +97,13 @@ The Event object contains all information about the specific date and terms. Whe
 * ``pricelist`` (array, key-value pairs) - Price list by seat groups.
 * ``pricePolicyID`` (string) - ID of the price policy applied
 * ``reportState`` (string) - Report state. ``0`` pending, ``1`` reported, ``2`` invoiced, ``3`` no invoice.
-* ``status`` (string) - Event status. ``0`` pending, ``1`` open sell, ``2`` closed sell, ``3`` finished, ``4`` canceled, ``5`` rescheduling
+* ``status`` (int) - Event status. ``0`` pending, ``1`` open sell, ``2`` closed sell, ``3`` finished, ``4`` canceled, ``5`` rescheduling
 * ``stats`` - (Object) Current statistics
 * ``stats.capacity`` - (int) Capacity for the event
 * ``stats.reserved`` - (int) Seats reserved
 * ``stats.selled`` - (int) Seats selled
-* ``stats.totalAmount`` - (float) Total amount of the seats selled
+* ``stats.validated`` - (int) Total seats validated
+* ``stats.totalAmount`` - (int) Total amount of the seats selled. Amount in cents.
 * ``location`` - (object) Event location
 * ``location.countryCode`` - (string) Country code
 * ``location.countryName`` - (string) Country name
@@ -123,6 +124,17 @@ The Event object contains all information about the specific date and terms. Whe
 
 ``Partner A`` is owner of the production and co-host of the event.
 ``Partner B`` is cohost of the production and owner of the event.
+
+<br><br><br>
+
+## EventPricelist Object
+The EventPricelist object contains pricing information about the event.
+
+**PROPERTIES**
+* ``id`` (string) - ID of the price list
+* ``eventID`` (string) - ID of the event
+* ``pricelist`` (array, key-value pairs) - Price list by seat groups. Price amounts are in cents.
+* ``dateCreated`` (timestamp) - When the price list was created.
 
 <br><br><br>
 
@@ -169,6 +181,31 @@ $ curl -G https://api.entase.com/v2/events/{id} \
 ```
 <br><br><br>
 
+### ``GET`` /v2/events/{id}/pricelists
+Retrieve event price lists.
+
+**CURL EXAMPLE**
+```console
+$ curl -G https://api.entase.com/v2/events/{id}/pricelists \
+       -u your_api_key:
+```
+<br><br><br>
+
+### ``GET`` /v2/events/{id}/pricelists/{pricelist_id}
+Get specific price list. Use `latest` for retrieving the latest one.
+
+**CURL EXAMPLE**
+```console
+$ curl -G https://api.entase.com/v2/events/{id}/pricelists/{pricelist_id} \
+       -u your_api_key:
+```
+
+```console
+$ curl -G https://api.entase.com/v2/events/{id}/pricelists/latest \
+       -u your_api_key:
+```
+<br><br><br>
+
 # Photos
 Photos are retrieved individually for every object.
 
@@ -185,3 +222,31 @@ $ curl -G https://api.entase.com/v2/photos/object/{objref} \
        -d "serve[0]"=300x300
 ```
 <br><br><br>
+
+# BookingOrders
+## BookingOrder Object
+The BookingOrder object contains all information about a customer booking for event.
+
+**PROPERTIES**
+* ``id`` (string) - ID of the order
+* ``code`` (string) - Booking code. Format: AAA-BBB-CCC.
+* ``ownerRef`` (object ref string) - Owner of the event. The same partner that holds the API key unless co-hosting.
+* ``eventID`` (string) - ID of the event.
+* ``eventPricelistID`` (string) - ID of the event price list at the time of the order.
+* ``channel`` (int) - Order channel. ``0`` online, ``1`` desk (box office)
+* ``operatorRef`` (object ref string) - Operator of the order. Can be either ``User`` or ``WebRef``.
+* ``originalAmount`` (int) - Total amount without any discounts. Amount in cents.
+* ``amount`` (int) - Total amount **paid by the user**, after all discounts. Amount in cents.
+* ``currency`` (string) - Currency of the order.
+* ``note`` (string) - Optional note by operator.
+* ``customerInfo`` (object). Customer info.
+* ``discountItems`` (array). Information about the discounts applied.
+* ``status`` (int) - Order status. `0`` pending, ``1`` completed, ``2`` confirmed, ``3`` canceled, ``4`` refunded. Valid orders are in status ``2`` confirmed.
+* ``validForEvent`` (bool) - Indicates if order was canceled due to event cancelation. Then the ``status`` would be ``3`` canceled.
+* ``dateConfirmed`` (timestamp) - Date/time of the order confirmation.
+* ``dateCreated`` (timestamp) - Date/time of the order creation (initiation).
+* ``additionalData`` (array) - Additional data such as customer language, etc.
+* ``segmentCode`` (string) - Segmed code (if applied).
+* ``cohosting`` - (bool) - Whether the event is shared with other partner.
+* ``cohostRef`` - (object ref string) - Co-hosting partner. ``NULL`` if ``cohosting`` is ``FALSE``.
+
