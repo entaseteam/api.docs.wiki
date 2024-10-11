@@ -157,7 +157,7 @@ The EventPricelist object contains pricing information about the event.
 > > Example: filter[status][0] = 1 & filter[status][1] = 2 & filter[productionID] = 63217c55cb925f6f3d0c11e7.
 
 * ``extend`` - Result set extension. Provide additional info within same result set.
-> > Fields:  ``productionTitle``, ``productionStory``.<br>
+> > Fields:  ``productionTitle``, ``productionStory``, ``pricelist``.<br>
 > > Example: extend[0] = productionTitle & extend[1] = productionStory.
 
 **CURL EXAMPLE**
@@ -241,7 +241,7 @@ The BookingOrder object contains all information about a customer booking for ev
 * ``note`` (string) - Optional note by operator.
 * ``customerInfo`` (object). Customer info.
 * ``discountItems`` (array). Information about the discounts applied.
-* ``status`` (int) - Order status. `0`` pending, ``1`` completed, ``2`` confirmed, ``3`` canceled, ``4`` refunded. Valid orders are in status ``2`` confirmed.
+* ``status`` (int) - Order status. ``0`` pending, ``1`` completed, ``2`` confirmed, ``3`` canceled, ``4`` refunded. Valid orders are in status ``2`` confirmed.
 * ``validForEvent`` (bool) - Indicates if order was canceled due to event cancelation. Then the ``status`` would be ``3`` canceled.
 * ``dateConfirmed`` (timestamp) - Date/time of the order confirmation.
 * ``dateCreated`` (timestamp) - Date/time of the order creation (initiation).
@@ -250,3 +250,89 @@ The BookingOrder object contains all information about a customer booking for ev
 * ``cohosting`` - (bool) - Whether the event is shared with other partner.
 * ``cohostRef`` - (object ref string) - Co-hosting partner. ``NULL`` if ``cohosting`` is ``FALSE``.
 
+<br><br><br>
+
+## OrderTicket Object
+The OrderTicket object contains information about the issued tickets and performed validations.
+
+**PROPERTIES**
+* ``id`` (string) - ID of the price list
+* ``code`` (string) - Ticket code. May be different from the booking code in case multiple tickets are issued.
+* ``orderID`` (string) - ID of the booking order
+* ``seats`` (array) - OrderTicketSeat items
+* ``validations`` (array) - OrderTicketValidation items
+* ``price`` (int) - price of the ticket. Amount in cents.
+* ``consumed`` (bool) - Indicates if all seats are validated
+* ``dateConsumed`` (timestamp) - Date/time when the last remaining seat is validated
+
+
+<br><br><br>
+
+## BookingOrder Endpoints
+### ``GET`` /v2/bookingorders
+
+**INPUT / SORT**
+* ``sort`` - Sort by field. 
+> > Fields: ``id``.<br>
+> > Directions: ``asc`` | ``desc``. Default: `desc`.<br>
+> > Example: sort[id] = `asc`.
+
+**INPUT / PAGING**
+* ``after`` - Server after object ID.
+* ``limit`` - Limit the response. Min: ``1``. Max: ``100``. Default: ``30``.
+
+**INPUT / OTHERS**
+* ``filter`` - Filter by property value.
+> > Fields:  ``eventID``, ``status``, ``channel``.<br>
+> > Example: filter[status][0] = 1 & filter[status][1] = 2 & filter[eventID] = 63217c55cb925f6f3d0c11e7.
+
+* ``extend`` - Result set extension. Provide additional info within same result set.
+> > Fields:  ``pricelist``.<br>
+> > Example: extend[0] = pricelist.
+
+**CURL EXAMPLE**
+```console
+$ curl -G https://api.entase.com/v2/bookingorders \
+       -u your_api_key: \
+       -d limit=10 \
+       -d "sort[id]"=asc \
+       -d "filter[status][0]"=1 \
+       -d "filter[status][1]"=2 \
+       -d "extend[0]"=pricelist
+```
+<br><br><br>
+
+### ``GET`` /v2/bookingorders/{id|code}
+Get booking order by id or code.
+
+**CURL EXAMPLE**
+```console
+$ curl -G https://api.entase.com/v2/bookingorders/{id} \
+       -u your_api_key:
+```
+```console
+$ curl -G https://api.entase.com/v2/bookingorders/{code} \
+       -u your_api_key:
+```
+<br><br><br>
+
+### ``GET`` /v2/bookingorders/{id|code}/tickets
+Get all tickets associated with an order. Pass either order id or booking code.
+
+**CURL EXAMPLE**
+```console
+$ curl -G https://api.entase.com/v2/bookingorders/{id|code}/tickets \
+       -u your_api_key:
+```
+<br><br><br>
+
+
+### ``GET`` /v2/bookingorders/{id|code}/tickets/{ticket_id|ticket_code}
+Get specific ticket associated with an order. Pass either id or ticket code.
+
+**CURL EXAMPLE**
+```console
+$ curl -G https://api.entase.com/v2/bookingorders/{id|code}/tickets/{ticket_id|ticket_code} \
+       -u your_api_key:
+```
+<br><br><br>
