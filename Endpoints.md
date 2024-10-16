@@ -91,7 +91,8 @@ The Event object contains all information about the specific date and terms. Whe
 * ``ownerRef`` (object ref string) - Owner of the event. The same partner that holds the API key unless co-hosting.
 * ``productionID`` (string) - ID of the production
 * ``dateCreated`` (timestamp UTC) - When the event was created
-* ``dateStart`` (timestamp UTC) - Event start date/time
+* ``dateStart`` (timestamp) - Event start date/time in local timezone specified by ``location.timezone``
+* ``dateStartUTC`` (timestamp UTC) - Event start date/time
 * ``dateInSell`` (timestamp UTC) - When the Event will transit into ``OpenSell`` status.
 * ``isLocked`` (bool) - Indicates whether first order took place.
 * ``pricelist`` (array, key-value pairs) - Price list by seat groups.
