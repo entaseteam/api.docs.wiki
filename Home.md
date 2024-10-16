@@ -95,5 +95,5 @@ Some important notes about returning values.
 All price amounts across the API are **returned in cents**. This means that value of `$100.50` is returned as `10050`. In order to convert it to `100.50` you need to divide it by `100` and vice versa.
 
 ### Dates
-All dates are returned as UTC timestamp unless other specified. Event locations are having property for local timezone. In order to get the event`s local time you need to convert the date timestamp from UTC to the local timezone. 
+All dates are returned as timestamps unless other specified. Event locations are having property for local timezone. In order to get the event`s local time you need to convert the date timestamp to the local timezone.
 
