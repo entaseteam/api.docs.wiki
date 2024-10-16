@@ -86,3 +86,14 @@ Example response of querying ``/v2/productions``:
 **Properties**
 * `data` - JSON array containing all resources inside the result set
 * `cursor` - Paging object which indicates if there are more resources available for the current filter and the next query URL.
+<br><br>
+
+## Notes
+Some important notes about returning values.
+
+### Price amounts
+All price amounts across the API are **returned in cents**. This means that value of `$100.50` is returned as `10050`. In order to convert it to `100.50` you need to divide it by `100` and vice versa.
+
+### Dates
+All dates are returned as UTC timestamp. Event locations are having property for local timezone. In order to get the event`s local time you need to convert the date timestamp from UTC to the local timezone. 
+
