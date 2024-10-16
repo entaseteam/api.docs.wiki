@@ -41,7 +41,7 @@ The Production object contains all information about the nature of the events.
 * ``tags.type`` (int) - TagType enumeration. ``0`` for Hashtag, ``1`` for Persontag.
 * ``length`` (int) - Length in minutes.
 * ``minAgeRestriction`` (int) - Age restriction. ``0`` for no restriction.
-* ``dateCreated`` (timestamp UTC) - When production was created
+* ``dateCreated`` (timestamp) - When production was created
 * ``cohosting`` (bool) - Whether the production is shared with current partner. If ``TRUE`` then the ``ownerRef`` will reference to a different partner.
 <br><br><br>
 
@@ -90,10 +90,9 @@ The Event object contains all information about the specific date and terms. Whe
 * ``id`` (string) - ID of the event
 * ``ownerRef`` (object ref string) - Owner of the event. The same partner that holds the API key unless co-hosting.
 * ``productionID`` (string) - ID of the production
-* ``dateCreated`` (timestamp UTC) - When the event was created
+* ``dateCreated`` (timestamp) - When the event was created
 * ``dateStart`` (timestamp) - Event start date/time in local timezone specified by ``location.timezone``
-* ``dateStartUTC`` (timestamp UTC) - Event start date/time
-* ``dateInSell`` (timestamp UTC) - When the Event will transit into ``OpenSell`` status.
+* ``dateInSell`` (timestamp) - When the Event will transit into ``OpenSell`` status.
 * ``isLocked`` (bool) - Indicates whether first order took place.
 * ``pricelist`` (array, key-value pairs) - Price list by seat groups.
 * ``pricePolicyID`` (string) - ID of the price policy applied
@@ -136,7 +135,7 @@ The EventPricelist object contains pricing information about the event.
 * ``id`` (string) - ID of the price list
 * ``eventID`` (string) - ID of the event
 * ``pricelist`` (array, key-value pairs) - Price list by seat groups. Price amounts are in cents.
-* ``dateCreated`` (timestamp UTC) - When the price list was created.
+* ``dateCreated`` (timestamp) - When the price list was created.
 
 <br><br><br>
 
@@ -245,8 +244,8 @@ The BookingOrder object contains all information about a customer booking for ev
 * ``discountItems`` (array). Information about the discounts applied.
 * ``status`` (int) - Order status. ``0`` pending, ``1`` completed, ``2`` confirmed, ``3`` canceled, ``4`` refunded. Valid orders are in status ``2`` confirmed.
 * ``validForEvent`` (bool) - Indicates if order was canceled due to event cancelation. Then the ``status`` would be ``3`` canceled.
-* ``dateConfirmed`` (timestamp UTC) - Date/time of the order confirmation.
-* ``dateCreated`` (timestamp UTC) - Date/time of the order creation (initiation).
+* ``dateConfirmed`` (timestamp) - Date/time of the order confirmation.
+* ``dateCreated`` (timestamp) - Date/time of the order creation (initiation).
 * ``additionalData`` (array) - Additional data such as customer language, etc.
 * ``segmentCode`` (string) - Segmed code (if applied).
 * ``cohosting`` - (bool) - Whether the event is shared with other partner.
@@ -265,7 +264,7 @@ The OrderTicket object contains information about the issued tickets and perform
 * ``validations`` (array) - OrderTicketValidation items
 * ``price`` (int) - price of the ticket. Amount in cents.
 * ``consumed`` (bool) - Indicates if all seats are validated
-* ``dateConsumed`` (timestamp UTC) - Date/time when the last remaining seat is validated
+* ``dateConsumed`` (timestamp) - Date/time when the last remaining seat is validated
 
 
 <br><br><br>
