@@ -97,3 +97,6 @@ All price amounts across the API are **returned in cents**. This means that valu
 ### Dates
 All dates are returned as timestamps unless other specified. Event locations are having property for local timezone. In order to get the event`s local time you need to convert the date timestamp to the local timezone.
 
+## Endpoints
+Browse the [available endpoints here](wiki/Endpoints).
+
